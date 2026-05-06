@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Bütçe Takip</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Bütçe Takip</h1>
+    <button id="installBtn" class="install-btn hidden">Yükle</button>
+  </header>
+
+  <main class="container">
+    <section class="balance-card">
+      <p class="label">Toplam Bütçe</p>
+      <h2 id="totalBudget">₺0.00</h2>
+      <div class="balance-row">
+        <div class="balance-item income">
+          <span class="dot"></span>
+          <div>
+            <p class="label-small">Gelir</p>
+            <p id="totalIncome">₺0.00</p>
+          </div>
+        </div>
+        <div class="balance-item expense">
+          <span class="dot"></span>
+          <div>
+            <p class="label-small">Gider</p>
+            <p id="totalExpense">₺0.00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="add-form">
+      <h3>Yeni İşlem Ekle</h3>
+      <form id="transactionForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="type">Tür</label>
+            <select id="type" required>
+              <option value="income">Gelir</option>
+              <option value="expense">Gider</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="category">Kategori</label>
+            <select id="category" required>
+              <option value="maas">Maaş</option>
+              <option value="freelance">Freelance</option>
+              <option value="yatirim">Yatırım</option>
+              <option value="diger-gelir">Diğer Gelir</option>
+              <option value="yiyecek">Yiyecek</option>
+              <option value="ulasim">Ulaşım</option>
+              <option value="fatura">Fatura</option>
+              <option value="alisveris">Alışveriş</option>
+              <option value="eglence">Eğlence</option>
+              <option value="saglik">Sağlık</option>
+              <option value="diger-gider">Diğer Gider</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="amount">Tutar (₺)</label>
+            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0.00" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="description">Açıklama</label>
+          <input type="text" id="description" placeholder="İşlem açıklaması" maxlength="100">
+        </div>
+        <button type="submit" class="btn-primary">Ekle</button>
+      </form>
+    </section>
+
+    <section class="transactions">
+      <div class="transactions-header">
+        <h3>İşlem Geçmişi</h3>
+        <button id="clearAll" class="btn-text">Tümünü Sil</button>
+      </div>
+      <ul id="transactionList" class="transaction-list">
+        <li class="empty-state">Henüz işlem yok</li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-view="all">
+      <span class="nav-icon">&#9776;</span>
+      <span>Tümü</span>
+    </button>
+    <button class="nav-btn" data-view="income">
+      <span class="nav-icon">&#9650;</span>
+      <span>Gelir</span>
+    </button>
+    <button class="nav-btn" data-view="expense">
+      <span class="nav-icon">&#9660;</span>
+      <span>Gider</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

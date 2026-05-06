@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head><title>Icon Generator</title></head>
+<body>
+<p>Generating icons...</p>
+<script>
+function generateIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  
+  ctx.fillStyle = '#2563eb';
+  ctx.beginPath();
+  const r = size * 0.156;
+  ctx.roundRect(0, 0, size, size, r);
+  ctx.fill();
+  
+  ctx.fillStyle = 'white';
+  ctx.font = `bold ${size * 0.5}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('\u20BA', size / 2, size / 2);
+  
+  return canvas.toDataURL('image/png');
+}
+
+[192, 512].forEach(size => {
+  const link = document.createElement('a');
+  link.download = `icon-${size}.png`;
+  link.href = generateIcon(size);
+  link.textContent = `Download icon-${size}.png`;
+  link.style.display = 'block';
+  link.style.padding = '10px';
+  link.style.margin = '10px';
+  link.style.background = '#2563eb';
+  link.style.color = 'white';
+  link.style.textDecoration = 'none';
+  link.style.borderRadius = '8px';
+  document.body.appendChild(link);
+});
+</script>
+</body>
+</html>
